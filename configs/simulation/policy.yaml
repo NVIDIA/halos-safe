@@ -1,0 +1,6 @@
+# @package simulation
+checkpoint_path: ${policy.checkpoint_path}
+n_rollouts: 1
+n_sim_steps: 199
+force_gt_duration_us: 3000000
+alpasim_overrides: []

@@ -1,0 +1,12 @@
+# @package suite
+defaults:
+  - tutorial
+  - _self_
+
+csv_path: scenes/closed_loop/demo_transfer.csv
+artifact_dir: ${paths.scenario_transfer_dir}
+
+download:
+  repo_id: nvidia/Halos-Scenario-Transfer
+  revision: 99d604b50def80f64cbfc9ad90973387eb5390ba
+  manifest: releases/26.12/manifest.csv

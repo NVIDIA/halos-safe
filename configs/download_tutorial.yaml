@@ -1,0 +1,23 @@
+defaults:
+  - paths: example
+  - suite@tutorial_suites.transfer: tutorial_transfer
+  - suite@tutorial_suites.nurec: tutorial_nurec
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+  - _self_
+
+# Set scenes=false to fetch only the prepared X4Val tables.
+scenes: true
+tables:
+  enabled: true
+  repository: https://github.com/NVlabs/x4val.git
+
+# Scene preview still fetches the small manifest and remote file metadata.
+dry_run: false
+
+hydra:
+  job:
+    chdir: false
+  output_subdir: null
+  run:
+    dir: .

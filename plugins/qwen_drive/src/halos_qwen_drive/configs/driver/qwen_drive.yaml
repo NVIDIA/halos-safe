@@ -1,0 +1,27 @@
+defaults:
+  - /cameras: qwen_3cam_1080
+  - _self_
+
+log_level: ${wizard.log_level}
+host: 0.0.0.0
+port: ???
+output_dir: /mnt/output/driver
+model:
+  model_type: qwen_drive
+  checkpoint_path: ???
+  device: cuda
+  image_decode_device: cpu
+inference:
+  use_cameras:
+    - camera_front_wide_120fov
+    - camera_cross_left_120fov
+    - camera_cross_right_120fov
+  # Raw buffers are identical in OL and CL. The adapter selects Qwen's 2 Hz images.
+  context_length: 21
+  subsample_factor: 1
+  max_batch_size: 1
+  output_frequency_hz: 10
+route:
+  use_waypoint_commands: true
+trajectory_optimizer:
+  enabled: false

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rollout review · Halos Safety Reasoner</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap brand"><strong>HALOS</strong><span>Safety Reasoner</span></div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div>
+          <h1>Rollout review</h1>
+          <p id="run-name"></p>
+        </div>
+        <div class="chooser">
+          <label for="cases">Rollout <span id="position"></span></label>
+          <div>
+            <button id="prev" aria-label="Previous rollout">‹</button
+            ><select id="cases"></select
+            ><button id="next" aria-label="Next rollout">›</button>
+          </div>
+        </div>
+      </div>
+      <p id="status" role="status">Loading review…</p>
+      <div id="review" hidden>
+        <section class="media card">
+          <div class="media-grid">
+            <div>
+              <h2>Rollout video</h2>
+              <div class="screen">
+                <video
+                  id="video"
+                  controls
+                  muted
+                  playsinline
+                  preload="auto"
+                  aria-label="Rollout video"
+                ></video>
+              </div>
+            </div>
+            <div>
+              <div class="section-title">
+                <h2>Halos Safety Reasoner inputs</h2>
+                <span id="sample" class="mono"></span>
+              </div>
+              <div class="pair" id="stills">
+                <figure>
+                  <button class="image" aria-label="Enlarge front camera">
+                    <img id="front" alt="Sampled front camera input" />
+                  </button>
+                  <figcaption><b id="front-id"></b><span>Front camera</span></figcaption>
+                </figure>
+                <figure>
+                  <button class="image" aria-label="Enlarge bird’s-eye view">
+                    <img id="bev" alt="Sampled bird’s-eye view input" />
+                  </button>
+                  <figcaption><b id="bev-id"></b><span>Bird’s-eye view</span></figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+          <p id="media-error" role="status" hidden></p>
+          <div class="timeline">
+            <span class="timeline-title">Input samples</span>
+            <div id="samples" role="group" aria-label="Seek to input sample"></div>
+            <output id="clock"></output>
+          </div>
+        </section>
+        <section class="card" aria-labelledby="results-title">
+          <div class="results-header">
+            <h2 id="results-title">Results</h2>
+            <div id="tabs" role="tablist" aria-labelledby="results-title">
+              <button
+                id="assessment-tab"
+                role="tab"
+                aria-selected="true"
+                aria-controls="assessment"
+              >
+                Assessment
+              </button>
+              <button
+                id="raw-tab"
+                role="tab"
+                aria-selected="false"
+                aria-controls="raw"
+                tabindex="-1"
+              >
+                Raw output
+              </button>
+            </div>
+          </div>
+          <div
+            id="assessment"
+            class="decision-summary"
+            role="tabpanel"
+            aria-labelledby="assessment-tab"
+            tabindex="0"
+          >
+            <h3>Safety decisions</h3>
+            <table aria-label="Halos Safety Reasoner decisions">
+              <thead>
+                <tr>
+                  <th scope="col">Event</th>
+                  <th scope="col">Model label</th>
+                  <th scope="col">Confidence</th>
+                </tr>
+              </thead>
+              <tbody id="decisions"></tbody>
+            </table>
+            <p id="summary"></p>
+            <p id="validity" hidden></p>
+            <details id="navigator" class="navigator">
+              <summary>Full output navigator</summary>
+              <div id="fields"></div>
+            </details>
+          </div>
+          <div
+            id="raw"
+            class="raw-output"
+            role="tabpanel"
+            aria-labelledby="raw-tab"
+            tabindex="0"
+            hidden
+          >
+            <pre id="raw-json"></pre>
+          </div>
+        </section>
+      </div>
+    </main>
+    <dialog>
+      <div><strong id="dialog-title"></strong><button id="close">Close</button></div>
+      <img id="enlarged" alt="" />
+    </dialog>
+  </body>
+</html>

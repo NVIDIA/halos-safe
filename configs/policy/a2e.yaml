@@ -1,0 +1,3 @@
+name: a2e
+preset: alpamayo2_edge_public_2601
+checkpoint_path: ${models.a2e.checkpoint_path}

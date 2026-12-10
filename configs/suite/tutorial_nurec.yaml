@@ -1,0 +1,17 @@
+# @package suite
+defaults:
+  - tutorial
+  - _self_
+
+csv_path: scenes/closed_loop/demo_nurec.csv
+artifact_dir: ${paths.nurec_dir}
+
+download:
+  repo_id: nvidia/PhysicalAI-Autonomous-Vehicles-NuRec
+  revision: 5fe7a149b40ee83a2d3e09f7fe5dc2f217cabe11
+  scene_dir: sample_set/26.04_release
+  # The extended suite includes one reconstruction available in NuRec 26.01.
+  archive_overrides:
+    afc0ce6f-010a-41ee-9594-e23c98f7e8dc:
+      revision: ebbb8d5b433bcf072451a55e3d8b86c5ed7a9396
+      scene_dir: sample_set/26.01_release

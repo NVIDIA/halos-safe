@@ -1,0 +1,2 @@
+data/tutorial/a2e/**/*.parquet filter=lfs diff=lfs merge=lfs -text
+scenes/open_loop/pai_av_test.csv filter=lfs diff=lfs merge=lfs -text

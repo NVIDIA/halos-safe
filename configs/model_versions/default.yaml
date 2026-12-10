@@ -1,0 +1,26 @@
+# @package models
+# Match Hugging Face's normal cache environment variables.
+hub_cache: ${oc.env:HF_HUB_CACHE,${oc.env:HF_HOME,${oc.env:XDG_CACHE_HOME,${oc.env:HOME}/.cache}/huggingface}/hub}
+
+a2e:
+  repo_id: nvidia/Alpamayo2-Edge
+  revision: b92b6aa326bd3e2235db28f248ad5a30b5890e64
+  # AlpaSim's adapter accepts a checkpoint path but does not forward a revision.
+  checkpoint_path: ${models.hub_cache}/models--nvidia--Alpamayo2-Edge/snapshots/${models.a2e.revision}
+
+harmonizer:
+  repo_id: nvidia/Harmonizer
+  revision: 20ca33d4612b1e98e0526b3a7ee604af5b289f58
+  allow_patterns: [harmonizer_nontemporal.pt]
+  checkpoint_path: ${models.hub_cache}/models--nvidia--Harmonizer/snapshots/${models.harmonizer.revision}/harmonizer_nontemporal.pt
+
+reasoner:
+  repo_id: nvidia/Halos-Safety-Reasoner
+  revision: 4f2b149abb2c7912d4a0ec504565376bc8bb182c
+
+qwen_drive:
+  repo_id: Qwen/Qwen-Drive-1.0-4B
+  revision: 28484089a7cc8c335cf5089fb0745cf7c49b6eaa
+  checkpoint_path: ${models.hub_cache}/models--Qwen--Qwen-Drive-1.0-4B/snapshots/${models.qwen_drive.revision}
+  # Download the base VLM, processor and RL planner used for inference.
+  allow_patterns: ["*.json", "*.txt", "*.jinja", "model.safetensors", "planner-rl/*"]

@@ -1,0 +1,54 @@
+diff --git a/.dockerignore b/.dockerignore
+index fd3538d..26b6f47 100644
+--- a/.dockerignore
++++ b/.dockerignore
+@@ -19,10 +19,15 @@
+ !src/trafficsim/**
+ !plugins/internal/**
+ !plugins/transfuser_driver/**
++!plugins/qwen_drive/**
++!src/frame_quality/**
+ !e2e_challenge/
+ !e2e_challenge/starter_kit/
+ !e2e_challenge/starter_kit/**
+ !pyproject.toml
++!uv.lock
++!.python-version
++!README.md
+ !third_party/
+ !third_party/alpamayo-transformers5/**
+ 
+diff --git a/Dockerfile b/Dockerfile
+index 3dda952..a879eca 100644
+--- a/Dockerfile
++++ b/Dockerfile
+@@ -69,7 +69,7 @@ WORKDIR /repo
+ 
+ RUN --mount=type=secret,id=netrc,target=/root/.netrc \
+     --mount=type=cache,target=/root/.cache/uv \
+-    sh -c 'if [ -f /root/.netrc ]; then export NETRC=/root/.netrc; fi && uv sync --extra all --extra recipes --extra transfuser'
++    sh -c 'if [ -f /root/.netrc ]; then export NETRC=/root/.netrc; fi && uv sync --locked --extra all --extra recipes --extra transfuser --extra qwen'
+ RUN uv run --no-sync python third_party/alpamayo-transformers5/apply_patches.py
+ 
+ # casadi's aarch64 wheel bundles OpenBLAS 0.3.21 built without NO_WARMUP. Its warm-up allocator
+diff --git a/pyproject.toml b/pyproject.toml
+index 8d89805..6e0cf1f 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -44,6 +44,8 @@ recipes = ["alpasim_driver[recipes]"]
+ 
+ # -- Plugin extras --
+ transfuser = ["alpasim_transfuser"]
++qwen-config = ["halos-qwen-drive"]
++qwen = ["halos-qwen-drive[inference]"]
+ 
+ [tool.uv.workspace]
+ members = [
+@@ -79,6 +81,7 @@ alpasim-physics = { workspace = true }
+ alpasim-tools = { workspace = true }
+ alpasim_driver = { workspace = true }
+ alpasim_transfuser = { workspace = true }
++halos-qwen-drive = { workspace = true }
+ alpasim_wizard = { workspace = true }
+ trajdata-alpasim = { git = "https://github.com/NVlabs/trajdata", rev = "64b4baec4c70361e8ab03d72325ffa62df02a22c" }
+ alpasim-trafficsim = { workspace = true }

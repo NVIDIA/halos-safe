@@ -1,0 +1,12 @@
+# @package _global_
+scenes:
+  clip_ids: null
+  suite_ids: null
+  suite_groups: {}
+  local_usdz_dir: null
+  suite_configs:
+    - csv_path: ${defines.halos_root}/${defines.halos_suite_csv}
+      # CSV offsets identify the first shutter close. AlpaSim expects policy handoff.
+      t0_offset_us: ${runtime.simulation_config.force_gt_duration_us}
+  clip_catalog_csvs:
+    - ${defines.halos_tutorial_artifacts}/clip_catalog.csv

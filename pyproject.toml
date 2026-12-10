@@ -1,0 +1,104 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "halos_safe"
+version = "0.1.0"
+description = "Demonstration of Halos SAFE Open Models and Workflows"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = "==3.12.*"
+dependencies = ["hydra-core>=1.3.2", "omegaconf", "pyyaml"]
+
+[project.optional-dependencies]
+# Closed-loop simulation uses AlpaSim's separately prepared environment.
+runtime = [
+  "halos-qwen-drive[inference]; platform_machine == 'x86_64'",
+  "alpasim-driver",
+  "alpasim-grpc",
+  "alpasim-plugins",
+  "alpasim-utils",
+  "numpy",
+  "pandas",
+  "physical-ai-av>=0.2.0",
+  "pyarrow",
+  "scipy>=1.16",
+  "threadpoolctl>=3.6.0",
+  "torch",
+]
+# Evidence preparation and the HTTP client run separately from model serving.
+reasoner = [
+  "alpasim-grpc",
+  "alpasim-utils[geometry]",
+  "trajdata-alpasim",
+  "httpx",
+  "jsonschema",
+  "opencv-python-headless",
+  "pillow",
+  "numpy",
+  "pandas",
+  "polars>=2.0.0",
+  "pyarrow",
+  "scipy>=1.16",
+  "torch",
+]
+reasoner-serving = ["vllm==0.19.1", "transformers"]
+data-science = ["numpy", "pandas", "pyarrow", "scikit-learn", "torch", "x4val"]
+
+[project.scripts]
+halos-closed-loop = "halos_safe.runners.closed_loop.runner:main"
+
+[project.entry-points."alpasim.models"]
+dummy = "halos_safe.policies.dummy:DummyTrajectoryModel"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+required-version = ">=0.11.2"
+environments = ["sys_platform == 'linux'"]
+conflicts = [
+  [{ extra = "reasoner-serving" }, { extra = "runtime" }],
+  [{ extra = "reasoner-serving" }, { extra = "reasoner" }],
+]
+# Compatibility settings from the integrated public AlpaSim dependency resolution.
+override-dependencies = [
+  "transformers==5.17.0",
+  "flash-attn; python_version < '0'",
+  "hyperqueue; python_version < '0'",
+  "opencv-python; python_version < '0'",
+  "torchmetrics>=1.8.2",
+  "lightning @ https://github.com/Lightning-AI/pytorch-lightning/archive/2129fdf3622e39ba46be4e1139af408e7e951cf3.tar.gz",
+]
+constraint-dependencies = ["setuptools<82"]
+
+[tool.uv.sources]
+halos-qwen-drive = { path = "plugins/qwen_drive", editable = true }
+x4val = { git = "https://github.com/NVlabs/x4val.git", rev = "34b35910cba5e1197cd3e9f47ecfc0d352fe8300" }
+alpasim-driver = { git = "https://github.com/NVlabs/alpasim.git", subdirectory = "src/driver", rev = "0fceec9ebc917a7f910811b677739ddebbabba51" }
+alpasim-grpc = { git = "https://github.com/NVlabs/alpasim.git", subdirectory = "src/grpc", rev = "0fceec9ebc917a7f910811b677739ddebbabba51" }
+alpasim-plugins = { git = "https://github.com/NVlabs/alpasim.git", subdirectory = "src/plugins", rev = "0fceec9ebc917a7f910811b677739ddebbabba51" }
+alpasim-utils = { git = "https://github.com/NVlabs/alpasim.git", subdirectory = "src/utils", rev = "0fceec9ebc917a7f910811b677739ddebbabba51" }
+utils-rs = { git = "https://github.com/NVlabs/alpasim.git", subdirectory = "src/utils_rs", rev = "0fceec9ebc917a7f910811b677739ddebbabba51" }
+# AlpaSim's driver declares these public model dependencies.
+alpamayo-r1 = { git = "https://github.com/NVlabs/alpamayo.git", rev = "11a0e01c13a5622377c45ee37d653351453ec43b" }
+alpamayo1-5 = { git = "https://github.com/NVlabs/alpamayo1.5.git", rev = "36aeb4c5938cbc2eb2aed33b22434773da4ab639" }
+alpamayo2-super = { git = "https://github.com/NVlabs/alpamayo2.git", rev = "59776920bbd981f2c989213bba5ee8594e71ed1d" }
+alpamayo2-edge = { git = "https://github.com/NVlabs/alpamayo2-edge.git", rev = "02f55a7aeabc1a2b9f7a80445c08e40bddc89f5e" }
+trajdata-alpasim = { git = "https://github.com/NVlabs/trajdata", rev = "64b4baec4c70361e8ab03d72325ffa62df02a22c" }
+vam = { git = "https://github.com/valeoai/VideoActionModel.git", rev = "738050ec7000fc23b7af0c3ca14693d75abb056e" }
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["halos_safe*"]
+
+[tool.setuptools.package-data]
+"halos_safe.evaluators.closed_loop.reasoner" = ["assets/response_schema.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

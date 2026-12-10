@@ -1,0 +1,17 @@
+defaults:
+  - paths: example
+  - alpasim_version: default
+  - model_versions: default
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+  - _self_
+
+# Preview commands without installing software or downloading weights.
+dry_run: false
+
+hydra:
+  job:
+    chdir: false
+  output_subdir: null
+  run:
+    dir: .

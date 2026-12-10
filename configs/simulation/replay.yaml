@@ -1,0 +1,11 @@
+# @package simulation
+defaults:
+  - stress_test
+  - _self_
+
+# Reuse the selected policy's camera rig without starting inference or loading weights.
+checkpoint_path: null
+# Keep handoff beyond the last replay step. Increase for replays longer than 60 s.
+force_gt_duration_us: 60000000
+alpasim_overrides:
+  - +halos/simulation=replay

@@ -1,0 +1,488 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+:root {
+  color-scheme: light;
+  --ink: #192d31;
+  --quiet: #50666a;
+  --line: #cfdbd8;
+  --teal: #096456;
+  --pale: #dfefe8;
+  font:
+    15px/1.48 Inter,
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  background: #f1f5f3;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+.wrap {
+  width: min(1440px, 95%);
+  margin: auto;
+}
+header {
+  background: #142d31;
+  color: #fff;
+}
+.brand {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.brand strong {
+  font-size: 19px;
+  letter-spacing: 2.2px;
+  color: #aeebc1;
+}
+.brand span {
+  border-left: 1px solid #536a6d;
+  padding-left: 16px;
+  font-size: 14px;
+}
+main {
+  padding: 26px 0 52px;
+}
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(30px, 3.3vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.025em;
+}
+h3 {
+  font-size: 16px;
+}
+.heading,
+.section-title,
+.timeline,
+.chooser > div,
+.pair figcaption,
+dialog > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.heading {
+  margin-bottom: 22px;
+}
+.heading p,
+.mono,
+output,
+.chooser label span {
+  font-family: ui-monospace, monospace;
+}
+.heading p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.chooser label,
+.timeline-title {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--quiet);
+}
+.chooser label {
+  display: block;
+  margin-bottom: 4px;
+}
+.chooser label span {
+  margin-left: 6px;
+  font-weight: 400;
+}
+.chooser > div {
+  gap: 4px;
+}
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+button:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #249990;
+  outline-offset: 2px;
+}
+.chooser button,
+.chooser select,
+#close {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  height: 35px;
+}
+.chooser select {
+  max-width: min(360px, 65vw);
+  padding: 0 7px;
+}
+.chooser button {
+  width: 34px;
+  font-size: 21px;
+}
+.chooser button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.media-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap: 22px;
+  padding: 18px 20px;
+}
+.media-grid h2 {
+  margin-bottom: 10px;
+}
+.section-title .mono {
+  font-size: 13px;
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+.screen,
+.image {
+  background: #142126;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.screen {
+  aspect-ratio: 16/9;
+}
+.screen video {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1.28fr 1fr;
+  gap: 8px;
+}
+.pair figure {
+  min-width: 0;
+}
+.pair figcaption {
+  margin-top: 7px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+.pair figcaption b {
+  font:
+    700 22px/1.1 ui-monospace,
+    monospace;
+  color: var(--ink);
+}
+.image {
+  width: 100%;
+  height: clamp(150px, 17.5vw, 270px);
+  padding: 0;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-in;
+}
+.image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.image img:not([src]) {
+  visibility: hidden;
+}
+.timeline {
+  padding: 10px 20px;
+  background: #f7faf8;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.timeline output {
+  font-size: 12px;
+  color: var(--quiet);
+}
+#samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+#samples button {
+  flex: 1 0 24px;
+  padding: 4px 0 1px;
+  background: transparent;
+  border: 0;
+  color: var(--quiet);
+  font:
+    600 13px/1.3 ui-monospace,
+    monospace;
+}
+#samples button::before {
+  content: "";
+  display: block;
+  background: #b6c9c4;
+  border-radius: 3px;
+  height: 6px;
+  margin-bottom: 4px;
+}
+#samples button:hover::before,
+#samples button[aria-current="true"]::before {
+  background: var(--teal);
+}
+#samples button[aria-current="true"] {
+  color: var(--teal);
+  font-weight: 800;
+}
+.decision-summary,
+.raw-output {
+  padding: 16px 20px;
+}
+.decision-summary table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  text-align: left;
+}
+.decision-summary th,
+.decision-summary td {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.decision-summary thead {
+  color: var(--quiet);
+  background: #eef4ef;
+  font-size: 13px;
+}
+.decision-summary tbody {
+  font-size: 16px;
+}
+#summary {
+  margin: 10px 0 13px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+#validity {
+  color: #79491b;
+}
+.badge {
+  display: inline-block;
+  font-weight: 650;
+  font-size: 15px;
+  border-radius: 4px;
+  padding: 2px 9px;
+  background: #e7eeec;
+}
+.navigator {
+  border-top: 1px solid var(--line);
+}
+.navigator > summary {
+  padding-top: 11px;
+  font-weight: 650;
+  color: var(--teal);
+}
+.raw-output pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    14px/1.55 ui-monospace,
+    monospace;
+}
+.badge.not_observed {
+  background: var(--pale);
+  color: #155343;
+}
+.badge.uncertain {
+  background: #fff0cb;
+  color: #76500c;
+}
+.badge.confirmed {
+  background: #fce2db;
+  color: #873b28;
+}
+.results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+#tabs {
+  display: flex;
+  gap: 4px;
+}
+#tabs button {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  padding: 12px 10px;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+#tabs button[aria-selected="true"] {
+  border-color: var(--teal);
+  color: var(--teal);
+  font-weight: 650;
+}
+#fields {
+  padding-top: 4px;
+  overflow-wrap: anywhere;
+}
+.field-group {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 12px 14px;
+  margin: 8px 0;
+}
+.field-group > summary {
+  font-weight: 600;
+}
+.tree {
+  margin: 7px 0 5px 10px;
+  padding-left: 10px;
+  border-left: 2px solid #dde8e3;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(125px, 22%) 1fr;
+  gap: 10px;
+  padding: 3px 0;
+}
+.key {
+  color: var(--quiet);
+  font-weight: 550;
+}
+.value {
+  white-space: pre-wrap;
+  min-width: 0;
+}
+.tree details {
+  margin: 4px 0;
+}
+.tree summary {
+  color: var(--quiet);
+}
+.ref {
+  border: 0;
+  background: var(--pale);
+  color: var(--teal);
+  border-radius: 3px;
+  padding: 1px 5px;
+  margin: 1px;
+  font:
+    12px ui-monospace,
+    monospace;
+}
+#media-error,
+#status {
+  padding: 12px;
+  color: #79491b;
+}
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  max-width: 95vw;
+  background: #fff;
+}
+dialog::backdrop {
+  background: #182b30b8;
+}
+dialog img {
+  display: block;
+  max-width: 88vw;
+  max-height: 77vh;
+  margin: 10px auto 0;
+}
+#close {
+  padding: 0 12px;
+}
+@media (max-width: 780px) {
+  .heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .media-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 14px;
+  }
+  .pair .image {
+    height: clamp(105px, 28vw, 205px);
+  }
+  .results-header {
+    padding: 0 14px;
+  }
+  .timeline,
+  .decision-summary,
+  .raw-output {
+    padding: 12px 14px;
+  }
+  .heading p {
+    overflow-wrap: anywhere;
+  }
+  .wrap {
+    width: 94%;
+  }
+  .row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .timeline {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  #samples {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .decision-summary th,
+  .decision-summary td {
+    padding: 7px 4px;
+  }
+  .decision-summary tbody {
+    font-size: 14px;
+  }
+  .timeline output {
+    min-width: 60px;
+  }
+}

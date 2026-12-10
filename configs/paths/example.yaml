@@ -1,0 +1,17 @@
+# @package paths
+
+# Copy to local.yaml (or another profile name) and change data_root for larger storage.
+data_root: ${oc.env:XDG_DATA_HOME,${oc.env:HOME}/.local/share}/halos-safe
+
+pai_av_dataset_dir: ${paths.data_root}/physical_ai_av
+scenario_transfer_dir: ${paths.data_root}/scenario_transfer
+nurec_dir: ${paths.data_root}/nurec
+embeddings_dir: ${paths.data_root}/embeddings
+# Relative to the repository root. Override for downloaded tutorial datasets,
+# for example: ${paths.data_root}/tutorial.
+tutorial_data_root: data/tutorial
+outputs_root: ${paths.data_root}/outputs
+envs_root: ${paths.data_root}/envs
+
+# Prepared simulator checkout used by closed-loop runs.
+alpasim_root: ${paths.data_root}/alpasim-0fceec9ebc91

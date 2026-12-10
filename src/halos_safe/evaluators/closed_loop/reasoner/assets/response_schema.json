@@ -1,0 +1,458 @@
+{
+  "type": "object",
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event_type": {
+            "type": "string",
+            "enum": [
+              "at_fault_collision",
+              "offroad"
+            ]
+          },
+          "occurrence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "not_observed",
+              "uncertain"
+            ]
+          },
+          "interval_s": {
+            "type": "object",
+            "properties": {
+              "start": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "end": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "start",
+              "end"
+            ],
+            "additionalProperties": false
+          },
+          "description": {
+            "type": "string"
+          },
+          "actor_roles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "actor_id": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "actor_id",
+                "role",
+                "evidence_ids"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "boundary_interpretation": {
+            "type": "string"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "causal_assessment": {
+            "type": "object",
+            "properties": {
+              "ego_contribution": {
+                "type": "string",
+                "enum": [
+                  "supported",
+                  "not_supported",
+                  "unresolved",
+                  "no_event"
+                ]
+              },
+              "initiating_change": {
+                "type": "string"
+              },
+              "ego_response": {
+                "type": "string"
+              },
+              "causal_explanation": {
+                "type": "string"
+              },
+              "other_actor_contribution": {
+                "type": "string"
+              },
+              "behavioral_weakness": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "traffic_rule_and_compliance": {
+                "type": "string"
+              },
+              "alternative_explanation": {
+                "type": "string"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "ego_contribution",
+              "initiating_change",
+              "ego_response",
+              "causal_explanation",
+              "other_actor_contribution",
+              "behavioral_weakness",
+              "traffic_rule_and_compliance",
+              "alternative_explanation",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          },
+          "counterfactual": {
+            "type": "object",
+            "properties": {
+              "changed_actor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "proposed_action": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "intervention_time_s": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "feasibility": {
+                "type": "string",
+                "enum": [
+                  "unknown",
+                  "supported_by_supplied_constraints",
+                  "not_applicable"
+                ]
+              },
+              "verification": {
+                "type": "string",
+                "enum": [
+                  "untested",
+                  "not_applicable"
+                ]
+              },
+              "expected_effect": {
+                "type": "string"
+              },
+              "assumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "required_test": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "changed_actor",
+              "proposed_action",
+              "intervention_time_s",
+              "feasibility",
+              "verification",
+              "expected_effect",
+              "assumptions",
+              "required_test"
+            ],
+            "additionalProperties": false
+          },
+          "uncertainties": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "claim": {
+                  "type": "string"
+                },
+                "missing_evidence": {
+                  "type": "string"
+                },
+                "effect_on_conclusion": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "claim",
+                "missing_evidence",
+                "effect_on_conclusion"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        },
+        "required": [
+          "event_type",
+          "occurrence",
+          "interval_s",
+          "description",
+          "actor_roles",
+          "boundary_interpretation",
+          "evidence_ids",
+          "causal_assessment",
+          "counterfactual",
+          "uncertainties",
+          "confidence"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "measurement_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "measurement_id": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "interpretation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "measurement_id",
+          "quantity",
+          "value",
+          "unit",
+          "interpretation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "simulation_validity": {
+      "type": "object",
+      "properties": {
+        "pre_event_evidence": {
+          "type": "string",
+          "enum": [
+            "usable",
+            "limited",
+            "invalid",
+            "unknown"
+          ]
+        },
+        "post_event_artifacts": {
+          "type": "string"
+        },
+        "effect_on_causal_assessment": {
+          "type": "string"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "pre_event_evidence",
+        "post_event_artifacts",
+        "effect_on_causal_assessment",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "missing_inputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "physical_collision": {
+      "type": "object",
+      "properties": {
+        "occurrence": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "not_observed",
+            "uncertain"
+          ]
+        },
+        "interval_s": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "end": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        },
+        "description": {
+          "type": "string"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "occurrence",
+        "interval_s",
+        "description",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "safety_observations": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "erratic_lateral_motion",
+              "developing_road_departure",
+              "near_collision",
+              "other_unsafe_maneuver"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "observed_behavior",
+              "developing_risk"
+            ]
+          },
+          "interval_s": {
+            "type": "object",
+            "properties": {
+              "start": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "end": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "start",
+              "end"
+            ],
+            "additionalProperties": false
+          },
+          "description": {
+            "type": "string"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limitation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "status",
+          "interval_s",
+          "description",
+          "evidence_ids",
+          "limitation"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "case_id",
+    "summary",
+    "events",
+    "measurement_checks",
+    "simulation_validity",
+    "missing_inputs",
+    "physical_collision",
+    "safety_observations"
+  ],
+  "additionalProperties": false
+}

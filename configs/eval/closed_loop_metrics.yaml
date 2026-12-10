@@ -1,0 +1,34 @@
+# @package _global_
+defaults:
+  - /paths: example
+  - /launch: default
+  - _self_
+
+source_run_dirs: ???
+output_dir: ???
+run_name: null
+launch:
+  parallel_script: scripts/evaluators/run_closed_loop_metrics.py
+  merge_script: scripts/evaluators/merge_closed_loop_metrics.py
+  resources:
+    gpus_per_task: 0
+usdz_dir: ${paths.alpasim_root}/data/nre-artifacts/all-usdzs
+metrics:
+  constant_velocity_ttc:
+    _target_: halos_safe.evaluators.closed_loop.metrics.constant_velocity_ttc.ConstantVelocityTTC
+    horizon_s: 10.0
+    max_history_gap_s: 0.5
+runtime:
+  cpu_threads: 1
+  cpu_interop_threads: 1
+  progress_interval_s: 60
+  resume: false
+artifacts:
+  records_per_shard: 8
+  flush_interval_s: 300
+hydra:
+  job:
+    chdir: false
+  output_subdir: null
+  run:
+    dir: .

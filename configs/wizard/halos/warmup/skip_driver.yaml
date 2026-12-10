@@ -1,0 +1,5 @@
+# @package _global_
+runtime:
+  simulation_config:
+    skip_driver_during_force_gt: true
+    pose_reporting_interval_us: ${runtime.simulation_config.control_timestep_us}

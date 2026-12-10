@@ -1,0 +1,57 @@
+# @package _global_
+
+defaults:
+  - /paths: example
+  - /model_versions: default
+  - /server: reasoner
+  - /reasoner_prompt: decision_first
+  - _self_
+
+source_run_dirs: ???
+usdz_dir: ${paths.alpasim_root}/data/nre-artifacts/all-usdzs
+run_name: ???
+output_dir: ${paths.outputs_root}/reasoner/${run_name}
+
+launch:
+  ranks_per_array_element: 1
+
+inputs:
+  camera_id: camera_front_wide_120fov
+  uniform_frames: 12
+  max_frame_pairs: 28
+  camera_size: [576, 320]
+  bev_size: 640
+  history_kwargs:
+    actor_frame: current_ego
+    history_sampling: valid_observations
+  input_contract: halos_safe_asl_native_v1
+
+loader:
+  workers: 2
+  prefetch_rollouts: 2
+
+requests:
+  concurrent_rollouts: 16
+  timeout_s: 600
+
+generation:
+  classification_max_new_tokens: 64
+  explanation_max_new_tokens: 4032
+  seed: 42
+  retries: 2
+
+artifacts:
+  records_per_shard: 8
+  flush_interval_s: 300
+
+runtime:
+  resume: false
+  cpu_threads: 1
+  progress_interval_s: 60
+
+hydra:
+  job:
+    chdir: false
+  output_subdir: null
+  run:
+    dir: .

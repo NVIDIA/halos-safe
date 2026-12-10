@@ -1,0 +1,5 @@
+# @package suite
+# AlpaSim owns the scene list for this ID.
+id: public_2604
+alpasim_overrides:
+  - scenes.suite_ids=[${suite.id}]

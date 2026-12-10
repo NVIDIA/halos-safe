@@ -1,0 +1,7 @@
+csv_path: ???
+artifact_dir: ???
+
+alpasim_overrides:
+  - +halos/suite=tutorial
+  - '+defines.halos_suite_csv="${..csv_path}"'
+  - '+defines.halos_tutorial_artifacts="${..artifact_dir}"'

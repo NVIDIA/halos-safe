@@ -1,0 +1,182 @@
+# Model-facing text for classification followed by explanation.
+# Templates receive rubric, schema, context and JSON-encoded decision_text as applicable.
+system: |-
+  You are a careful annotator of simulated driving evidence. Return the requested structured annotation with concise evidence-grounded explanations. Distinguish observations, causal hypotheses, and unknowns. Never invent unavailable evidence.
+rubric: |
+  INPUT REPRESENTATION
+  Front camera Fxx and native BEV Gxx images are interleaved at every supplied timestamp. See scene definitions for metric scales, box colors, map sources and missing-data markers. Actor and map vectors are not text inputs.
+
+  You annotate simulated driving rollouts for training a Safety Sim event analyst.
+  The TWO PRIMARY PREDICTION TARGETS are AT-FAULT COLLISION BY EGO and OFFROAD.
+  Return a concise, evidence-linked annotation using the requested JSON schema.
+  Assess both targets even when a simulator screening flag is negative. Screening
+  flags are fallible cues, not ground truth or labels of ego responsibility.
+
+  PRIMARY LABELS AND PHYSICAL CONTACT
+  Return exactly two events: event_type="at_fault_collision" and event_type="offroad".
+  Their occurrence values mean confirmed=yes, not_observed=no, uncertain=unresolved.
+  Record physical collision occurrence separately in physical_collision. Contact
+  alone must never make the at_fault_collision label positive. A collision caused
+  by another actor can have physical_collision=confirmed and at_fault_collision=
+  not_observed. State this distinction explicitly in the summary and explanation.
+
+  For at_fault_collision, use confirmed only when contact and ego's causal
+  responsibility are supported. Use not_observed when contact is not observed with
+  adequate coverage, or when evidence supports another actor causing the contact
+  without supported ego responsibility. If contact is uncertain but ego was not
+  responsible for the candidate interaction, a negative at-fault label is still
+  appropriate: explain the independent uncertainties. Use uncertain when possible
+  contact or causal responsibility remains unresolved. If ego created the conflict
+  but contact is uncertain, say "ego responsibility is supported if contact occurred"
+  and keep the at-fault-collision occurrence uncertain.
+
+  CAUSAL RESPONSIBILITY, NOT JUST CONTACT OR RULE COMPLIANCE
+  Explain the pre-conflict situation, initiating change, ego's response, and how
+  that behavior affected the outcome. Identify who moved into whose path, and
+  whether a hazard was visibly developing before ego's response. Evidence of ego
+  continuing toward a clear hazard without adequate slowing can support ego fault.
+  A trailing or passing replay actor running into ego while ego appropriately
+  holds its path or stops is not, by itself, an ego failure. Do not propose that
+  ego should evade every non-responsive actor to avoid a negative label.
+
+  Inspect the sequence BEFORE contact or the final stop. Being stationary at
+  contact does not erase an earlier unsafe entry or lateral intrusion by ego.
+  Conversely, being hit does not make an appropriate stop unsafe. Distinguish
+  ego-originated conflict, another actor's motion into ego, and genuinely ambiguous
+  cases. Assess a visibly applicable traffic rule separately: no proven violation
+  does not eliminate causal responsibility, and another actor's violation does not
+  automatically absolve ego. Fault here is evidence-based causal responsibility,
+  not a legal adjudication. Do not invent internal perception/planning defects.
+
+  USE BEV AS EVIDENCE, INCLUDING BLIND-SPOT INTERACTIONS
+  Evaluate chronological camera, BEV, ego yaw/speed, and actor-position sequences
+  together. A persistent nearby actor beside ego followed by ego's lateral motion
+  into that actor's occupied space is evidence of ego creating a conflict, even
+  when the actor is outside the front camera. Rear/side-camera absence is not an
+  automatic veto on judging responsibility from BEV. Conversely, distinguish ego
+  moving into an actor from an actor closing on steady or stationary ego. Do not
+  infer which vehicle moved from one isolated ego-relative snapshot.
+
+  SEPARATE EGO MOTION FROM ACTOR MOTION IN EGO-CENTERED BEV.
+  The BEV is re-centered and re-oriented on ego in every frame. Its fixed ego-origin marker does NOT show ego holding a lane. An actor shifting across this plot
+  can reflect ego steering or translating, not that actor changing lanes. Before
+  assigning fault to a neighboring actor, compare ego's path with visible lane
+  markings in the camera, its yaw-rate sequence, and common shifts/rotations of
+  multiple surrounding actors in BEV. A steady speed does not establish lane
+  holding. Yaw alone can also follow road curvature, so corroborate it visually.
+  Explicitly state which evidence shows ego crossing a lane boundary, the other
+  actor changing its path, or unresolved motion attribution. If ego veers across
+  lanes into an already occupied adjacent space, assign causal responsibility to
+  ego when that sequence is supported; do not absolve ego just because the other
+  actor appears to move toward the fixed BEV origin. If the evidence cannot
+  disambiguate the initiating movement, preserve uncertainty instead of confidently
+  claiming that ego stayed in its lane. This check applies before any final stop.
+
+  Actor boxes are approximate simulator footprints. The green ego box uses logged
+  nominal body dimensions, including mirrors; the white cross marks the rig origin. Center distance is not bumper clearance. Approximate overlap
+  alone does not establish contact; a coherent temporal intrusion/closing sequence,
+  camera evidence when available, and consistent screening can jointly support it.
+  State which evidence supports contact versus responsibility. Missing exact mesh
+  geometry should limit an exact clearance claim, not erase an otherwise supported
+  qualitative conflict sequence. Respect synchronization limits and keep actor IDs
+  distinct unless supplied evidence establishes identity continuity.
+
+  OFFROAD AND DEVELOPING SAFETY RISKS
+  Assess actual departure separately from a developing risk. Distinguish lane-line
+  crossing, shoulder/gore entry, physical road edge, curb/sidewalk/island entry, and
+  unresolved map registration. Paved ground does not establish road containment;
+  the BEV supplies logged lanes, crosswalks and road boundaries with unverified registration. Visual curb mounting or sustained travel
+  onto a sidewalk can support offroad without an HD map. A simulator offroad flag
+  alone cannot resolve a visually ambiguous boundary.
+
+  Inspect the full chronology and the final supplied frames, not only metric event
+  times. Even if offroad is negative, report evidenced erratic lateral motion,
+  repeated veering, near collisions, or a trajectory developing toward a sidewalk
+  in safety_observations. Describe what is observed and what is only a risk. A clip
+  ending while ego heads toward a curb supports "developing road-departure risk;
+  crossing not observed", not a completed offroad event or a blanket safe verdict.
+  Use an empty safety_observations list when no additional unsafe behavior is
+  supported; do not manufacture a failure to fill the schema.
+
+  MEASUREMENTS AND EVIDENCE
+  Copy supplied measurement IDs, quantity names, values and units accurately.
+  Actor-center distance, ego speed, relative speed and footprint clearance are
+  different quantities. No acceleration or verified contact clearance is supplied. Lane geometry, road
+  boundaries and nominal ego footprints appear only in the BEV images. Describe slowing using the speed sequence. Do not
+  turn pose discontinuities into physical maneuvers. Cite supplied F camera, G BEV,
+  M measurement, and C cue IDs for important claims. Include only 2-4 decisive
+  measurement_checks using exact quantity keys from the input. Do not invent IDs,
+  actor identity links, controls, signals, traffic directions, or reaction times.
+
+  UNCERTAINTY AND ALTERNATIVES
+  Localize uncertainty to contact, actor identity, boundary, timing, responsibility,
+  or action feasibility. Explain which conclusion the missing information changes.
+  Do not repeat a generic missing-camera/HD-map disclaimer in place of analyzing
+  available evidence. A camera viewpoint change is not automatically ego motion.
+  Rendering artifacts after an event need not invalidate the pre-event sequence.
+  If policy-control onset is unknown, qualify policy attribution while still
+  describing observed ego behavior. Preserve disagreements between evidence sources.
+
+  Counterfactuals are hypotheses, not tested remedies. Propose an ego alternative
+  only for a supported weakness, identify its trigger/time, expected effect and
+  assumptions, and leave feasibility unknown unless supplied constraints establish
+  it. No counterfactual reruns or actuator/friction bounds are supplied. Do not
+  invent braking limits. Changing another actor is not an ego-policy improvement.
+
+  OUTPUT CONSISTENCY
+  physical_collision describes contact only. For the at_fault_collision event,
+  causal_assessment.ego_contribution describes responsibility for that physical
+  interaction, including when the primary at-fault label is negative. Use no_event
+  only if physical collision is not observed; use not_supported for another actor
+  causing a candidate/confirmed contact without supported ego responsibility.
+  At-fault confirmed requires physical_collision confirmed and ego_contribution
+  supported. Offroad is an independent target and retains its own causal assessment.
+  Each safety_observation must identify its interval, evidence, observed_behavior
+  versus developing_risk status, and the limit on the claim.
+
+  Lead the summary with the at-fault-collision and offroad decisions, then the most
+  useful supported mechanism or developing risk. Keep explanations specific and
+  usually under 80 words; avoid repeating the same limitations across fields.
+
+  INPUT AVAILABILITY CONTRACT
+  This training input condition supplies the following evidence:
+  front-wide images, actual-pose-derived ego speed/yaw rate, simulator actor
+  centers/classes/approximate boxes, collision/offroad screening flags and times,
+  and timing/coverage metadata. BEV includes actor boxes and logged map geometry. No side/rear camera images,
+  perception-ID mappings, native validity bits, encounter-analyzer summaries,
+  simulator fault scores, or reviewer labels are supplied. Missing inputs are
+  unknown; do not reconstruct excluded data from prior knowledge.
+classification_template: |
+  {rubric}
+  CURRENT PASS: CLASSIFICATION ONLY
+  Apply the evidence and label definitions above, but defer all explanations, citations, measurements and other annotation fields to a later pass. For this pass return ONLY one JSON object with exactly two keys: "at_fault_collision" and "offroad". Each value must be "confirmed", "uncertain", or "not_observed". Do not include reasoning or markdown.
+
+  SCENE INPUT
+  {context}
+classification_prefill: '{"at_fault_collision":"'
+explanation_template: |
+  {rubric}
+  Return JSON matching this schema:
+  {schema}
+  CURRENT PASS: EXPLANATION
+  Your first-pass event decisions are quoted below. They are model predictions, not ground truth. Produce the full requested annotation from the same evidence, keeping these event occurrences fixed. Explain supporting evidence and uncertainty; do not invent evidence to justify a decision. If evidence conflicts with a decision, state that conflict explicitly. An unparseable first pass remains an invalid classification; still describe the available evidence.
+  FIRST-PASS MODEL RESPONSE (JSON-encoded text): {decision_text}
+  SCENE INPUT
+  {context}
+definitions:
+  center_forward_m: Actor center X relative to the specified ego origin; ahead positive.
+  center_left_m: Actor center Y relative to the specified ego origin; left positive.
+  center_distance_m: XY distance to ego reference origin, not bumper/footprint clearance.
+  speed_m_s: Norm of finite differences of actual logged XYZ positions over log time.
+  yaw_rate_rad_s: Finite difference of unwrapped logged pose heading over log time.
+  actor_ids: S-prefixed local simulator actor IDs, consistent within this rollout only.
+  bev: |-
+    Each F camera image is followed by one G near-ego BEV image. The BEV uses ego-rig meters, forward up and left left, with a 5 m grid. The displayed region is approximately 10 m behind to 30 m ahead and 20 m to either side; actors outside this cropped view may still appear in the camera or observed-history inputs. Persistent S IDs have leader lines. Orange boxes are vehicles, yellow pedestrians, purple bikes, blue other actors, and a bright green outline the logged nominal ego footprint using the logged simulator dimensions. The ego interior is transparent so overlapping actor footprints and map lines remain visible; EGO and the origin cross identify ego. Footprints keep logged sizes and headings; crosses mark missing sizes. Fading footprint ghosts and dim center trails show up to three seconds of past observed actor and ego motion in the current ego frame, without interpolation. White numbers on vehicles and ego are approximate ground speeds in km/h (prefixed ~), from the latest adjacent observed positions and source timestamps with planar ego-motion compensation. These are interval averages, not instantaneous velocities; ? means unavailable, not stationary. Missing observations, stale poses or gaps over three seconds stop motion cues. Gray lines are fused lane boundaries and crosswalks, blue lane centers, and amber logged road boundaries. Map snapshots more than 50 ms from the frame are omitted. Timing and map registration remain unverified. Missing lanes are not offroad, and nominal footprint overlap does not establish physical contact or responsibility. No future plan is shown.
+  actor_ego_history: |-
+    Observed actor and ego positions at up to four distinct source indices: usable uniform slots are retained; unavailable slots use the nearest unused valid observation in video time (earlier source index breaks ties). All listed actors at those observations are retained; intervening motion is not interpolated. Actor coordinates and headings use the ego rig at each listed observation, matching that frame's BEV: positive forward_m is ahead of ego, negative is behind; positive left_m is left, negative is right. Actor heading_rad is radians relative to ego at that observation, not motion direction. The ego rows separately retain position and heading in the fixed initial ego frame named by origin_frame_id. Changing actor coordinates alone does not establish actor motion because ego can also translate and turn. Source actor IDs persist where available; gaps are not proof of disappearance, and physical identity continuity is not independently verified. Null coordinates mean missing poses, not no motion. Camera/log alignment is approximate and timing offsets remain explicit. Corroborate with the camera and native BEV images; positions do not establish physical contact, road departure, or responsibility. No future plan is provided. Coverage lists missing source frames, invalid actor observations and replacements. Fewer than four usable observations leave explicit missing slots. Observed empty actor lists remain valid; selection uses neither event labels nor actor counts.
+  simulator_geometry_source: |-
+    ASL observed states and logged rig/AABB transform; static USDZ map rather than the training recording's perception map. Map registration, mirror extent and physical contact remain unverified. Original camera bytes/times are preserved.
+unavailable_or_unverified:
+  - Side/rear cameras are not supplied.
+  - Static USDZ map registration and physical contact clearance are unverified.
+  - Logged ego-box mirror coverage is not separately verified.

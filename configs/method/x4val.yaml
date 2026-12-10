@@ -1,0 +1,37 @@
+# @package _global_
+method_name: x4val
+allow_auxiliary_training: true
+feature_keys: [scenario_embedding, egomotion, open_loop_ttc_mean, open_loop_clearance_6_4s_min]
+# The ensemble prediction supplies the control for X4Val.
+control_variate_keys: []
+auxiliary_datasets_in_dist: false
+random_seed: 42
+method:
+  _target_: halos_safe.data_science.estimation.CrossFittedX4Val
+  num_folds: 4
+  learning_algorithm:
+    _target_: halos_safe.data_science.ensemble.EnsemblePretrainFinetune
+    initialization_seeds: [42, 43, 44]
+    model_constructor:
+      _target_: x4val.learning.neural.MLP
+      _partial_: true
+      input_dim: ${feature_dim}
+      hidden_dim: 128
+      num_layers: 2
+    loss:
+      _target_: x4val.learning.neural.X4ValLoss
+    pretrain_loss:
+      _target_: x4val.learning.neural.MSELoss
+    lr: 0.002
+    weight_decay: 0.01
+    pretrain_epochs: 20
+    train_epochs: 15
+    # Variance loss needs at least two examples per batch, including validation.
+    validation_fraction: 0.25
+    early_stopping_patience: 3
+    dl_kwargs:
+      num_workers: 0
+      batch_size: 128
+      shuffle: true
+    cache_dir: null
+    device: cpu

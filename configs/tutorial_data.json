@@ -1,0 +1,40 @@
+{
+  "revision": "e6e037c434dd77a2c1f5b6857664260fb4d31a68",
+  "files": [
+    {
+      "filename": "a2e/germany/pairs.parquet",
+      "bytes": 371981,
+      "sha256": "c7785d6b659fa3a8841c74abb4d159592b3dfb28046d375d39cecaa6fffc6ea8"
+    },
+    {
+      "filename": "a2e/germany/unpaired_open_loop.parquet",
+      "bytes": 2204925,
+      "sha256": "80806558f6c2bba630c1d61e299d2405f555fb3e17530a63a83483b538075c7b"
+    },
+    {
+      "filename": "a2e/nominal/pairs.parquet",
+      "bytes": 386401,
+      "sha256": "dc59c01b5977166ea73095484365eeaff23ce90804bc3e018134b4a8cb52d407"
+    },
+    {
+      "filename": "a2e/nominal/unpaired_open_loop.parquet",
+      "bytes": 11817629,
+      "sha256": "767ea44177b579eed1fed24ee2f0cfa471f784985166c4160cd789dcfa218080"
+    },
+    {
+      "filename": "a2e/us/pairs.parquet",
+      "bytes": 562523,
+      "sha256": "3016b8d72a671bcedbf54e79dc3439f4c58c834a43b330280d3ce442ca314fff"
+    },
+    {
+      "filename": "older-policy-b/pairs.parquet",
+      "bytes": 371193,
+      "sha256": "6d6bf4a89e60ccb0e1a63f3143169464462ed39d7f68d056c3fd65e2e5d73f99"
+    },
+    {
+      "filename": "older-policy-c/pairs.parquet",
+      "bytes": 367689,
+      "sha256": "a2dc0c7b61534712419577a91fc74558ea1d51a841747ada045af2ec4b3c046d"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# @package _global_
+defaults:
+  - /paths: example
+  - /model_versions: default
+  - /launch: default
+  - _self_
+
+run_name: ???
+manifest_path: scenes/open_loop/smoke.csv
+output_dir: ${paths.outputs_root}/embeddings/${run_name}
+dataset_dir: ${paths.pai_av_dataset_dir}
+checkpoint_path: ${models.hub_cache}/models--nvidia--Halos-Safety-Reasoner/snapshots/${models.reasoner.revision}
+inputs:
+  camera: camera_front_wide_120fov
+  frames: 4
+  spacing_us: 500000
+  image_size: [576, 320]
+launch:
+  parallel_script: scripts/data_science/extract_reasoner_embeddings.py
+  merge_script: scripts/data_science/merge_reasoner_embeddings.py
+hydra:
+  job:
+    chdir: false
+  output_subdir: null
+  run:
+    dir: .

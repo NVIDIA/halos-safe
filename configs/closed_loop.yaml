@@ -1,0 +1,35 @@
+# @package _global_
+defaults:
+  - paths: example
+  - alpasim_version: default
+  - model_versions: default
+  - policy: a2e
+  - simulation: stress_test
+  - suite: tutorial_transfer
+  - execution: docker
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+  - _self_
+
+description: Halos tutorial closed-loop evaluation
+output_root: ${paths.outputs_root}/closed_loop
+checkpoint_path: ${simulation.checkpoint_path}
+dry_run: false
+
+alpasim:
+  overrides:
+    - +exp/presets=${policy.preset}
+    - +halos=closed_loop
+    - '+defines.harmonizer_checkpoint="${models.harmonizer.checkpoint_path}"'
+    - runtime.simulation_config.n_rollouts=${simulation.n_rollouts}
+    - runtime.simulation_config.n_sim_steps=${simulation.n_sim_steps}
+    - runtime.simulation_config.force_gt_duration_us=${simulation.force_gt_duration_us}
+  # Additional AlpaSim overrides, applied after deployment, suite and simulation presets.
+  extra_overrides: []
+
+hydra:
+  job:
+    chdir: false
+  output_subdir: null
+  run:
+    dir: .

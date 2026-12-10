@@ -1,0 +1,4 @@
+name: qwen_drive
+preset: qwen_drive
+checkpoint_path: ${models.qwen_drive.checkpoint_path}
+host_extras: [qwen]

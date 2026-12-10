@@ -1,0 +1,35 @@
+# @package _global_
+defaults:
+  - /paths: example
+  - _self_
+
+dataset_dir: ???
+output_dir: ???
+metrics:
+  closed_loop_ttc:
+    summary: constant_velocity_ttc/min_ttc_s
+    clip: [0.0, 10.0]
+control_variates:
+  open_loop_ttc:
+    metric: hindsight_ttc/ttc
+    clip: [0.0, 10.0]
+    reductions: [mean]
+  open_loop_clearance_6_4s:
+    metric: clearance/6_4s
+    clip: [0.0, 250.0]
+    reductions: [min]
+feature_extractors:
+  scenario_embedding:
+    reference_observation: first
+    _target_: halos_safe.data_science.features.extract_scenario_embeddings
+    store_dir: ${paths.embeddings_dir}
+    max_offset_us: 1000000
+  egomotion:
+    _target_: halos_safe.data_science.features.extract_egomotion
+    dataset_dir: ${paths.pai_av_dataset_dir}
+hydra:
+  job:
+    chdir: false
+  output_subdir: null
+  run:
+    dir: .

@@ -1,0 +1,36 @@
+# @package launch
+parallel_script: ???
+merge_script: null
+array_size: 4
+max_parallel: ${.array_size}
+ranks_per_array_element: 1
+account: ???
+qos: null
+exclude: []
+dependency: null
+# Render source/config snapshots and scripts without submitting jobs.
+dry_run: false
+root: ${paths.outputs_root}/slurm
+
+resources:
+  partition: ???
+  time: "01:00:00"
+  cpus_per_rank: 8
+  mem_per_rank: 32G
+  gpus_per_task: 1
+
+merge:
+  partition: ???
+  qos: null
+  time: "00:30:00"
+  cpus_per_task: 4
+  mem: 16G
+  gpus_per_task: 0
+
+container:
+  image: ???
+  # Bind shared data, outputs, simulator checkout and model cache at their host paths.
+  mounts: []
+  setup_mode: sync
+  extras: [runtime]
+  huggingface_home: ${oc.env:HF_HOME,${oc.env:HOME}/.cache/huggingface}

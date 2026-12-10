@@ -1,0 +1,16 @@
+# @package _global_
+defaults:
+  - /paths: example
+  - _self_
+
+checkpoint_id: ???
+open_loop_dirs: ???
+closed_loop_dirs: ???
+output_dir: ???
+include_alpasim_metrics: false
+hydra:
+  job:
+    chdir: false
+  output_subdir: null
+  run:
+    dir: .

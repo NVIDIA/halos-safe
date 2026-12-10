@@ -1,0 +1,14 @@
+# @package server
+# Null starts a managed local server. Set a URL to reuse an existing server.
+base_url: null
+served_model_name: halos-safety-reasoner
+# Standalone server port; managed evaluator servers reserve an ephemeral port.
+port: 8000
+model_id: ${models.reasoner.repo_id}
+revision: ${models.reasoner.revision}
+python: ${paths.envs_root}/reasoner-serving/bin/python
+dtype: bfloat16
+tensor_parallel_size: 1
+max_model_len: 65536
+gpu_memory_utilization: 0.85
+startup_timeout_s: 900

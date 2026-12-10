@@ -1,0 +1,18 @@
+# @package _global_
+# Use with deploy=local and topology=1gpu for local Docker runs.
+
+defines:
+  hf_cache: ${oc.env:HF_HOME,${oc.env:XDG_CACHE_HOME,${oc.env:HOME}/.cache}/huggingface}
+  halos_hf_hub_cache: ${oc.env:HF_HUB_CACHE,${defines.hf_cache}/hub}
+
+# Preserve the shared HF snapshot paths inside the driver container.
+services:
+  driver:
+    volumes:
+      - ${wizard.log_dir}:/mnt/output
+      - ${repo-relative:'src'}:/repo/src
+      - ${repo-relative:'plugins'}:/repo/plugins
+      - ${defines.hf_cache}:/root/.cache/huggingface
+      - ${defines.hf_cache}:${defines.hf_cache}:ro
+      - ${defines.halos_hf_hub_cache}:${defines.halos_hf_hub_cache}:ro
+

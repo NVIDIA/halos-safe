@@ -1,0 +1,8 @@
+# @package _global_
+defaults:
+  - override /renderer: harmonizer
+  - override /nav_instruction: v5_anonymized
+  - _self_
+
+ego_hoods:
+  banks: ${wizard.log_dir}/ego-hood-banks

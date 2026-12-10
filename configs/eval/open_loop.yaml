@@ -1,0 +1,45 @@
+# @package _global_
+defaults:
+  - /paths: example
+  - /alpasim_version: default
+  - /model_versions: default
+  - /policy: a2e
+  - /launch: default
+  - _self_
+
+manifest_path: scenes/open_loop/pai_av_test.csv
+output_dir: ???
+checkpoint_path: ${policy.checkpoint_path}
+run_name: null
+launch:
+  parallel_script: scripts/runners/run_open_loop.py
+  merge_script: scripts/runners/merge_open_loop_results.py
+random_seed: 42
+alpasim:
+  deploy: local
+  topology: 1gpu
+  overrides:
+    - +exp/presets=${policy.preset}
+  extra_overrides: []
+dataset:
+  dataset_dir: ${paths.pai_av_dataset_dir}
+  clip_feature_cache_size: 4
+sampling:
+  history_steps: 20
+  dt_s: 0.1
+runtime:
+  cpu_threads: 1
+  cpu_interop_threads: 1
+  loader_workers: 2
+  prefetch_batches: 2
+  resume: false
+artifacts:
+  records_per_shard: 32
+output:
+  write_debug_payloads: false
+hydra:
+  job:
+    chdir: false
+  output_subdir: null
+  run:
+    dir: .

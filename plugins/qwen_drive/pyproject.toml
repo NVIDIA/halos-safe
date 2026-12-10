@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "halos-qwen-drive"
+version = "0.1.0"
+description = "Qwen-Drive policy and Hydra presets for AlpaSim"
+requires-python = ">=3.11,<3.13"
+# The Wizard only discovers configs. The driver and open-loop runner install inference.
+[project.optional-dependencies]
+inference = [
+  "qwen-drive @ git+https://github.com/QwenLM/Qwen-Drive-1.0.git@28091c1532e869bc7aee91fc0aef6b3e6fd0b2e0",
+  "flash-linear-attention==0.5.1",
+  "causal-conv1d @ https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.6.2.post1/causal_conv1d-1.6.2.post1+cu12torch2.8cxx11abiTRUE-cp312-cp312-linux_x86_64.whl ; python_version == '3.12' and platform_machine == 'x86_64'",
+]
+
+[project.entry-points."alpasim.models"]
+qwen_drive = "halos_qwen_drive.model:QwenDriveModel"
+
+[project.entry-points."alpasim.configs"]
+qwen_drive = "halos_qwen_drive.configs"
+
+[tool.setuptools.package-data]
+"halos_qwen_drive.configs" = ["driver/*.yaml", "cameras/*.yaml", "exp/presets/*.yaml"]

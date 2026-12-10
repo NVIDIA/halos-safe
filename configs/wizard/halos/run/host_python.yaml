@@ -1,0 +1,16 @@
+# @package _global_
+# Halos launches the services from the Wizard's prepared configuration.
+wizard:
+  run_method: NONE
+  external_services: {}
+  debug_flags:
+    use_localhost: true
+  prometheus:
+    start_prometheus: false
+
+services:
+  driver:
+    # Policy checkpoints already use host paths. Map the generated driver config
+    # and outputs to the campaign directory without requiring a model staging directory.
+    volumes:
+      - ${wizard.log_dir}:/mnt/output

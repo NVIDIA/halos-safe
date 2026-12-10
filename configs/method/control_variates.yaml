@@ -1,0 +1,8 @@
+# @package _global_
+method_name: control_variates
+allow_auxiliary_training: false
+feature_keys: []
+control_variate_keys: [open_loop_ttc_mean, open_loop_clearance_6_4s_min]
+method:
+  _target_: x4val.methods.control_variates.ControlVariates
+  optimize_weights: true

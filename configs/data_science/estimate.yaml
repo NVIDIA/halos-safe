@@ -1,0 +1,12 @@
+# @package _global_
+defaults:
+  - /paths: example
+  - /method: x4val
+  - _self_
+
+dataset_dir: ???
+auxiliary_dataset_dirs: []
+output_dir: ???
+metric_key: closed_loop_ttc
+confidence_level: 0.95
+feature_dim: ???  # Inferred from feature_keys in the paired table.

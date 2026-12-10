@@ -1,0 +1,21 @@
+# @package _global_
+# Hydra replaces lists, so retain AlpaSim's NuRec command and mounts.
+services:
+  renderer:
+    image: nvcr.io/nvidia/nre/nurec-ga:26.10.00@sha256:cec2374b07e7f48d08cb7dafd7ec296a0b3dafabc46aa8e96b1564842021776d
+    command:
+      - ${defines.renderer_entrypoint}
+      - serve-grpc
+      - --port={port}
+      - --host=0.0.0.0
+      - --egocar-hood-dir=/mnt/ego-hoods
+      - --download-cache-dir /tmp/nre-cache-dir
+      - --cache-size=${defines.nre_cache_size}
+      - --max-workers=${defines.nre_max_workers}
+      - --enable-editing-actors
+      - --enable-harmonizer
+      - --harmonizer-cache=/mnt/harmonizer
+    volumes:
+      - ${scenes.scene_cache}:/mnt/nre-data
+      - ${ego_hoods.banks}:/mnt/ego-hoods
+      - ${defines.harmonizer_checkpoint}:/mnt/harmonizer/harmonizer_nontemporal.pt:ro

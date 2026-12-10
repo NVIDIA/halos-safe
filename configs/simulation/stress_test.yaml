@@ -1,0 +1,10 @@
+# @package simulation
+defaults:
+  - policy
+  - _self_
+
+# Eight seconds at the default 100 ms control interval, shared with replay.
+n_sim_steps: 80
+force_gt_duration_us: 2200000
+alpasim_overrides:
+  - +halos/warmup=skip_driver

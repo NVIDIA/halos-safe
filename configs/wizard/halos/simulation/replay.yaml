@@ -1,0 +1,25 @@
+# @package _global_
+defaults:
+  - /halos/warmup: skip_driver
+  - _self_
+
+# Use the normal Wizard deployment and artifact layout, with only NRE serving scenes.
+wizard:
+  run_sim_services: [renderer, runtime]
+
+runtime:
+  endpoints:
+    driver:
+      skip: true
+    physics:
+      skip: true
+    trafficsim:
+      skip: true
+    controller:
+      skip: true
+  simulation_config:
+    physics_update_mode: NONE
+
+services:
+  runtime:
+    depends_on: [renderer]

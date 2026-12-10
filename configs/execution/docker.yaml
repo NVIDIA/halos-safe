@@ -1,0 +1,9 @@
+# @package _global_
+run_name: ${policy.name}_${hydra:runtime.choices.suite}_1gpu
+
+alpasim:
+  deploy: local
+  topology: 1gpu
+  gpus_per_node: 1
+  deployment_overrides:
+    - +halos/run=local

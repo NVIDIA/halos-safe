@@ -1,0 +1,14 @@
+defaults:
+  - paths: example
+  - model_versions: default
+  - server: reasoner
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+  - _self_
+
+hydra:
+  job:
+    chdir: false
+  output_subdir: null
+  run:
+    dir: .

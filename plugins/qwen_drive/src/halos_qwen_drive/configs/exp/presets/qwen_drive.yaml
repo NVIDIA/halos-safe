@@ -1,0 +1,18 @@
+# @package _global_
+defaults:
+  - /ego_textures: public_carline_transformed
+  - override /driver: qwen_drive
+  - _self_
+
+defines:
+  base_image: ${defines.image_registry}halos-qwen-drive:0fceec9-1
+
+wizard:
+  timeout: 7200
+
+runtime:
+  simulation_config:
+    n_sim_steps: 199
+    force_gt_duration_us: 2200000
+    pose_reporting_interval_us: 100000
+    route_generator_type: RECORDED
